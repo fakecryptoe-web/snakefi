@@ -1,0 +1,634 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-pixelify), "Pixelify Sans", cursive;
+  --color-sf-midnight: #0a0913;
+  --color-sf-arcade: #151426;
+  --color-sf-border: #3a3155;
+  --color-sf-voltage: #9668f4;
+  --color-sf-voltage-shadow: #5b379d;
+  --color-sf-frost: #9cebff;
+  --color-sf-holly: #ea536a;
+  --color-sf-snow: #f5f3ff;
+  --color-sf-muted: #a9a3be;
+  --color-sf-graphite: #0a0913;
+  --color-sf-surface: #151426;
+  --color-sf-lavender: #c4a5ff;
+  --color-sf-violet: #9668f4;
+  --color-sf-ice: #f5f3ff;
+  --color-sf-ember: #ea536a;
+  --color-sf-elevated: #201d35;
+  --color-sf-gold: #ffcb79;
+  --color-sf-success: #73d7af;
+}
+
+html,
+body {
+  height: 100%;
+  background: #0a0913;
+  color: #f5f3ff;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+.sf-pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.sf-pixel-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.sf-snow {
+  opacity: 0.7;
+  contain: strict;
+}
+
+.sf-shell {
+  background-color: #0a0913;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(150, 104, 244, 0.12), transparent 55%),
+    linear-gradient(180deg, #0c0b15 0%, #0a0913 100%);
+}
+
+.sf-glass {
+  background: #151426;
+  border-color: #3a3155;
+}
+
+.sf-frame {
+  border: 2px solid #3a3155;
+  background: #151426;
+}
+
+.sf-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a9a3be;
+}
+
+/* Figma 46:1117 — footer meta (Pixelify row next to SNAKEFI.XYZ) */
+.sf-footer-links {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  color: #a9a3be;
+}
+
+.sf-card {
+  border-radius: 0;
+  border: 2px solid #3a3155;
+  background: #151426;
+  box-shadow: none;
+}
+
+.sf-card-interactive:hover {
+  border-color: #9cebff;
+}
+
+.sf-btn-primary,
+.sf-pixel-btn {
+  border-radius: 0;
+  border: none;
+  background: #9668f4;
+  padding: 0.75rem 1.125rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0a0913;
+  transition: transform 0.1s ease;
+}
+
+.sf-pixel-btn {
+  position: relative;
+  min-height: 3.625rem;
+  min-width: 13.75rem;
+  text-align: left;
+}
+
+.sf-pixel-btn-shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: #5b379d;
+  pointer-events: none;
+}
+
+.sf-pixel-btn-top {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 0;
+  height: 4px;
+  background: #c4a5ff;
+  pointer-events: none;
+}
+
+.sf-pixel-btn-label {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding-top: 2px;
+}
+
+.sf-pixel-btn--compact {
+  min-height: 2.375rem;
+  min-width: 0;
+  padding: 0.4rem 0.75rem 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.1;
+}
+
+.sf-pixel-btn--compact .sf-pixel-btn-shadow {
+  height: 5px;
+}
+
+.sf-pixel-btn--compact .sf-pixel-btn-top {
+  left: 3px;
+  right: 3px;
+  height: 3px;
+}
+
+.sf-site-header-actions {
+  align-items: stretch;
+}
+
+.sf-site-header-wallet {
+  display: inline-flex;
+  max-height: 2.375rem;
+  align-items: center;
+  border: 2px solid #3a3155;
+  background: #201d35;
+  padding: 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a9a3be;
+  transition:
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.sf-site-header-wallet:hover {
+  border-color: #70608d;
+  color: #f5f3ff;
+}
+
+.sf-figma-starfield {
+  background-color: #0a0913;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, #9cebff, transparent),
+    radial-gradient(1px 1px at 22% 28%, #70608d, transparent),
+    radial-gradient(1px 1px at 38% 18%, #3d3659, transparent),
+    radial-gradient(1px 1px at 54% 42%, #9cebff, transparent),
+    radial-gradient(1px 1px at 68% 22%, #3d3659, transparent),
+    radial-gradient(1px 1px at 82% 38%, #70608d, transparent),
+    radial-gradient(1px 1px at 14% 58%, #3d3659, transparent),
+    radial-gradient(1px 1px at 46% 62%, #9cebff, transparent),
+    radial-gradient(1px 1px at 72% 68%, #70608d, transparent),
+    radial-gradient(1px 1px at 90% 52%, #3d3659, transparent);
+}
+
+.sf-figma-pines {
+  background:
+    linear-gradient(#302d4a 0, #302d4a 12px, transparent 12px) bottom / 100% 12px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 90px,
+      #2f4365 90px,
+      #253451 96px,
+      transparent 96px,
+      transparent 180px
+    );
+  opacity: 0.9;
+}
+
+.sf-figma-arena {
+  border: none;
+}
+
+.sf-btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.sf-btn-primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #5b379d;
+}
+
+.glow-primary {
+  border-color: #9cebff;
+}
+
+.sf-btn-secondary {
+  border-radius: 0;
+  border: 2px solid #3a3155;
+  background: #151426;
+  padding: 0.65rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f5f3ff;
+  box-shadow: 0 3px 0 #050308;
+}
+
+.sf-btn-secondary:hover {
+  border-color: #9cebff;
+  color: #9cebff;
+  transform: translateY(-1px);
+}
+
+.sf-btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #050308;
+}
+
+.sf-btn-ghost {
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5f3ff;
+}
+
+.sf-btn-ghost:hover {
+  color: #9cebff;
+}
+
+.sf-input {
+  width: 100%;
+  border-radius: 0;
+  border: 2px solid #3a3155;
+  background: #0a0913;
+  padding: 0.875rem 1rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  color: #f5f3ff;
+  outline: none;
+  min-height: 3.25rem;
+}
+
+.sf-input:focus {
+  border-color: #9cebff;
+}
+
+.sf-input::placeholder {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  color: #6d6780;
+}
+
+.sf-game-canvas {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.sf-pixel-meter {
+  height: 0.5rem;
+  border: 2px solid #3a3155;
+  background: #0a0913;
+}
+
+.sf-pixel-meter > * {
+  border-radius: 0;
+  background: #9cebff;
+}
+
+.sf-winter-stars {
+  background-color: #0a0913;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #f5f3ff99, transparent),
+    radial-gradient(1px 1px at 78% 12%, #9cebff99, transparent),
+    radial-gradient(1px 1px at 44% 62%, #c4a5ff88, transparent),
+    radial-gradient(1px 1px at 88% 48%, #f5f3ff66, transparent),
+    radial-gradient(1px 1px at 22% 72%, #9cebff55, transparent),
+    radial-gradient(1px 1px at 62% 28%, #f5f3ff77, transparent);
+}
+
+.sf-nav-tab {
+  border: 2px solid #3a3155;
+  background: #151426;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #a9a3be;
+  box-shadow: 0 3px 0 #050308;
+  transition:
+    border-color 0.12s ease,
+    color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.sf-nav-tab:hover {
+  border-color: #70608d;
+  color: #f5f3ff;
+}
+
+.sf-nav-tab[data-active="true"] {
+  border-color: #9cebff;
+  background: #1e1630;
+  color: #f5f3ff;
+  box-shadow:
+    0 3px 0 #050308,
+    inset 0 0 0 1px rgba(156, 235, 255, 0.15);
+}
+
+/* Site header tab boxes — Figma nav row (PLAY filled, others outline) */
+.sf-site-nav-box {
+  display: inline-flex;
+  min-height: 2.375rem;
+  align-items: center;
+  border: 2px solid #3a3155;
+  background: transparent;
+  padding: 0 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  color: #c4a5ff;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.sf-site-nav-box:hover {
+  border-color: #70608d;
+  color: #f5f3ff;
+}
+
+.sf-site-nav-box[data-active="true"] {
+  border-color: #3a3155;
+  background: #1e1630;
+  color: #c4a5ff;
+}
+
+.sf-solana-badge {
+  border: 2px solid #3a3155;
+  background: #201d35;
+  padding: 0.4rem 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: #9cebff;
+}
+
+.sf-season-tag {
+  border: 2px solid #3a3155;
+  background: rgba(21, 20, 38, 0.92);
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: #9cebff;
+}
+
+/* Figma node 63:57 — CONNECT WALLET */
+.sf-figma-connect-wallet {
+  position: relative;
+  display: inline-flex;
+  height: 52px;
+  min-width: 252px;
+  max-width: 100%;
+  align-items: center;
+  border: 2px solid #3a3155;
+  background: #201d35;
+  padding: 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  color: #a9a3be;
+  box-shadow: 0 6px 0 #3a3155;
+  transition:
+    border-color 0.12s ease,
+    color 0.12s ease,
+    transform 0.12s ease;
+}
+
+.sf-figma-connect-wallet:hover {
+  border-color: #70608d;
+  color: #f5f3ff;
+  transform: translateY(-1px);
+}
+
+.sf-figma-connect-wallet:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #3a3155;
+}
+
+.sf-landing-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* V3.2 Arena system — Figma nodes 73:51–73:58 */
+.sf-v32-nav-tab {
+  display: inline-flex;
+  height: 40px;
+  min-width: 116px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #3a3155;
+  background: #151426;
+  padding: 0 11px;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  line-height: 1;
+  color: #f5f3ff;
+  text-decoration: none;
+  transition:
+    border-color 0.12s ease,
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.sf-v32-nav-tab:hover {
+  border-color: #70608d;
+  color: #c4a5ff;
+}
+
+.sf-v32-nav-tab--active {
+  border-color: #9668f4;
+  background: #201d35;
+  color: #c4a5ff;
+  box-shadow: inset 0 -3px 0 #9668f4;
+}
+
+.sf-v32-wallet-btn {
+  display: inline-flex;
+  height: 40px;
+  max-width: 11rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #3a3155;
+  background: #201d35;
+  padding: 0 12px;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  color: #a9a3be;
+  text-transform: uppercase;
+}
+
+.sf-v32-wallet-btn:hover {
+  border-color: #9cebff;
+  color: #f5f3ff;
+}
+
+.sf-v32-compact-primary {
+  display: inline-flex;
+  height: 40px;
+  min-width: 172px;
+  align-items: center;
+  justify-content: flex-start;
+  border: none;
+  background: #9668f4;
+  padding: 0 14px;
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  line-height: 1;
+  color: #0a0913;
+  box-shadow: 0 4px 0 #5b379d;
+  transition: transform 0.1s ease;
+}
+
+.sf-v32-compact-primary:hover {
+  filter: brightness(1.04);
+}
+
+.sf-v32-compact-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #5b379d;
+}
+
+.sf-v32-more-btn {
+  height: 40px;
+  border: 1px solid #3a3155;
+  background: #151426;
+  padding: 0 12px;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  color: #c4a5ff;
+}
+
+.sf-arena-grid {
+  background-image:
+    linear-gradient(#3a315544 1px, transparent 1px),
+    linear-gradient(90deg, #3a315544 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.sf-arena-enter {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: #c4a5ff;
+}
+
+.sf-hud-score {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+  color: #f5f3ff;
+  letter-spacing: 0.08em;
+}
+
+.sf-leader-you {
+  background: #32254b;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.touch-ui {
+  display: none;
+}
+
+@media (pointer: coarse), (max-width: 800px) {
+  .touch-ui {
+    display: flex;
+  }
+
+  .key-hint {
+    display: none;
+  }
+}
+
+@keyframes sf-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sf-enter {
+  animation: sf-enter 0.4s ease both;
+}
+
+.sf-enter-delay-1 {
+  animation-delay: 0.06s;
+}
+
+.sf-live-pulse {
+  animation: sf-live-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes sf-live-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-enter,
+  .sf-live-pulse {
+    animation: none;
+  }
+}
