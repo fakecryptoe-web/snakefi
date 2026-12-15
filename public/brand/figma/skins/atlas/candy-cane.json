@@ -1,0 +1,44 @@
+{
+  "id": "candy-cane",
+  "ledgerId": "coral",
+  "figmaNodes": {
+    "snowCoil": "46:2168",
+    "glacier": "46:2178",
+    "candyCane": "46:2187",
+    "evergreen": "46:2195"
+  },
+  "scale": 4,
+  "cellPx": 28,
+  "sourceSvg": "/brand/figma/skin-candy-cane.svg",
+  "headPoseOffsetRad": 0.7853981633974483,
+  "frames": {
+    "head": 1,
+    "headW": 168,
+    "headH": 112,
+    "headY": 0,
+    "body": {
+      "x": 0,
+      "y": 140,
+      "w": 224,
+      "h": 56
+    },
+    "tail": {
+      "x": 0,
+      "y": 224,
+      "w": 84,
+      "h": 84
+    },
+    "boost": {
+      "x": 112,
+      "y": 140,
+      "w": 56,
+      "h": 56
+    }
+  },
+  "render": {
+    "segmentSpacing": 12,
+    "headScale": 0.38,
+    "bodyScale": 0.34,
+    "tailScale": 0.4
+  }
+}
