@@ -1,0 +1,28 @@
+{
+  "skins": [
+    {
+      "id": "snow-coil",
+      "ledgerId": "classic",
+      "atlas": "/brand/figma/skins/atlas/snow-coil.png",
+      "manifest": "/brand/figma/skins/atlas/snow-coil.json"
+    },
+    {
+      "id": "glacier",
+      "ledgerId": "frost",
+      "atlas": "/brand/figma/skins/atlas/glacier.png",
+      "manifest": "/brand/figma/skins/atlas/glacier.json"
+    },
+    {
+      "id": "candy-cane",
+      "ledgerId": "coral",
+      "atlas": "/brand/figma/skins/atlas/candy-cane.png",
+      "manifest": "/brand/figma/skins/atlas/candy-cane.json"
+    },
+    {
+      "id": "evergreen",
+      "ledgerId": "obsidian",
+      "atlas": "/brand/figma/skins/atlas/evergreen.png",
+      "manifest": "/brand/figma/skins/atlas/evergreen.json"
+    }
+  ]
+}
