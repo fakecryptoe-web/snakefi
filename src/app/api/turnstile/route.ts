@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (!token) {
-    return NextResponse.json({ error: "missing_token" }, { status: 400 });
+    return Response.json({ error: "missing_token" }, { status: 400 });
   }
 
   const secret = process.env.TURNSTILE_SECRET_KEY!;
