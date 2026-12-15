@@ -1,0 +1,35 @@
+{
+  "name": "chervi",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0 --port 3847",
+    "build": "next build",
+    "postbuild": "cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/static",
+    "start": "sh -c 'set -a; [ -f .env ] && . ./.env; set +a; cd .next/standalone && HOSTNAME=0.0.0.0 PORT=3847 exec node server.js'",
+    "lint": "eslint",
+    "sim": "tsx scripts/sim-check.ts",
+    "game-server": "tsx server/slither/ws-server.ts",
+    "build:sprites": "node scripts/build-snake-atlas.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "pixi.js": "^8.23.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/ws": "^8.18.2",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}
